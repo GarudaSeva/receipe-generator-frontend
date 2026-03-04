@@ -1,0 +1,124 @@
+import { useState } from "react";
+import { useAppStore } from "@/lib/store";
+import { MOCK_RECIPES, ALLERGIES, DIET_GOALS, CUISINES } from "@/lib/mock-data";
+import RecipeCard from "@/components/RecipeCard";
+import MultiSelect from "@/components/MultiSelect";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { motion } from "framer-motion";
+import { Sparkles, Loader2 } from "lucide-react";
+import { toast } from "sonner";
+
+export default function GeneratePage() {
+  const [ingredients, setIngredients] = useState("");
+  const [allergies, setAllergies] = useState<string[]>([]);
+  const [dietGoal, setDietGoal] = useState("");
+  const [cuisine, setCuisine] = useState("");
+  const [topN, setTopN] = useState("5");
+  const [loading, setLoading] = useState(false);
+  const { generatedRecipes, setGeneratedRecipes, addToSearchHistory } = useAppStore();
+
+  const handleGenerate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!ingredients.trim()) {
+      toast.error("Please enter some ingredients");
+      return;
+    }
+    setLoading(true);
+
+    try {
+      const res = await fetch("http://localhost:5000/recommend", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ingredients: ingredients.split(" ").filter(Boolean),
+          allergies,
+          diet_goal: dietGoal,
+          cuisine,
+          top_n: parseInt(topN),
+        }),
+      });
+      const data = await res.json();
+      setGeneratedRecipes(data);
+      addToSearchHistory(data);
+      toast.success("Recipes generated!");
+    } catch {
+      // Fallback to mock data
+      const count = parseInt(topN);
+      const mock = MOCK_RECIPES.slice(0, count).map((r, i) => ({ ...r, id: `gen-${Date.now()}-${i}` }));
+      setGeneratedRecipes(mock);
+      addToSearchHistory(mock);
+      toast.success("Recipes generated (demo mode)");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="container mx-auto px-4 py-8">
+      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+        <div className="text-center mb-8">
+          <h1 className="font-display text-3xl font-bold md:text-4xl">Generate Personalized Recipes</h1>
+          <p className="mt-2 text-muted-foreground">Enter your ingredients and preferences to get AI-powered recipe suggestions.</p>
+        </div>
+
+        <div className="mx-auto max-w-2xl glass-card rounded-2xl p-6 mb-8">
+          <form onSubmit={handleGenerate} className="space-y-5">
+            <div>
+              <Label htmlFor="ingredients">Ingredients</Label>
+              <Input id="ingredients" value={ingredients} onChange={(e) => setIngredients(e.target.value)}
+                placeholder="egg rice onion tomato" className="mt-1" />
+            </div>
+            <MultiSelect label="Allergies" options={ALLERGIES} selected={allergies} onChange={setAllergies} />
+            <div className="grid gap-4 sm:grid-cols-3">
+              <div>
+                <Label>Diet Goal</Label>
+                <Select value={dietGoal} onValueChange={setDietGoal}>
+                  <SelectTrigger className="mt-1"><SelectValue placeholder="Select" /></SelectTrigger>
+                  <SelectContent>
+                    {DIET_GOALS.map((g) => <SelectItem key={g} value={g}>{g}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <Label>Cuisine</Label>
+                <Select value={cuisine} onValueChange={setCuisine}>
+                  <SelectTrigger className="mt-1"><SelectValue placeholder="Select" /></SelectTrigger>
+                  <SelectContent>
+                    {CUISINES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <Label>Number of Recipes</Label>
+                <Select value={topN} onValueChange={setTopN}>
+                  <SelectTrigger className="mt-1"><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="5">5</SelectItem>
+                    <SelectItem value="10">10</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+            <Button type="submit" disabled={loading} className="w-full gradient-warm text-primary-foreground border-0" size="lg">
+              {loading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Generating...</> : <><Sparkles className="mr-2 h-4 w-4" /> Generate Recipes</>}
+            </Button>
+          </form>
+        </div>
+
+        {generatedRecipes.length > 0 && (
+          <div>
+            <h2 className="font-display text-xl font-semibold mb-4">Generated Recipes</h2>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {generatedRecipes.map((recipe, i) => (
+                <RecipeCard key={recipe.id} recipe={recipe} index={i} />
+              ))}
+            </div>
+          </div>
+        )}
+      </motion.div>
+    </div>
+  );
+}
