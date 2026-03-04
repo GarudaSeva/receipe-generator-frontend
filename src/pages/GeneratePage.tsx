@@ -3,6 +3,7 @@ import { useAppStore } from "@/lib/store";
 import { MOCK_RECIPES, ALLERGIES, DIET_GOALS, CUISINES } from "@/lib/mock-data";
 import RecipeCard from "@/components/RecipeCard";
 import MultiSelect from "@/components/MultiSelect";
+import TagInput from "@/components/TagInput";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -71,7 +72,7 @@ export default function GeneratePage() {
               <Input id="ingredients" value={ingredients} onChange={(e) => setIngredients(e.target.value)}
                 placeholder="egg rice onion tomato" className="mt-1" />
             </div>
-            <MultiSelect label="Allergies" options={ALLERGIES} selected={allergies} onChange={setAllergies} />
+            <TagInput label="Allergies" suggestions={ALLERGIES} tags={allergies} onChange={setAllergies} placeholder="Type allergy and press Enter..." />
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
                 <Label>Diet Goal</Label>
