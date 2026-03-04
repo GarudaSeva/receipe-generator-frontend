@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import MultiSelect from "@/components/MultiSelect";
+import TagInput from "@/components/TagInput";
 import { DIET_GOALS, DIET_TYPES, CUISINES, ALLERGIES, INGREDIENTS, VEGETABLES, DISHES } from "@/lib/mock-data";
 import { motion } from "framer-motion";
 import { ChefHat, ArrowRight } from "lucide-react";
@@ -88,7 +89,7 @@ export default function SignupPage() {
                 </div>
               </div>
               <MultiSelect label="Cuisine Preferences" options={CUISINES} selected={cuisines} onChange={setCuisines} />
-              <MultiSelect label="Allergies" options={ALLERGIES} selected={allergies} onChange={setAllergies} />
+              <TagInput label="Allergies" suggestions={ALLERGIES} tags={allergies} onChange={setAllergies} placeholder="Type allergy and press Enter..." />
               <MultiSelect label="Favorite Ingredients" options={INGREDIENTS} selected={favIngredients} onChange={setFavIngredients} />
               <MultiSelect label="Favorite Vegetables" options={VEGETABLES} selected={favVegetables} onChange={setFavVegetables} />
               <MultiSelect label="Favorite Dishes" options={DISHES} selected={favDishes} onChange={setFavDishes} />
