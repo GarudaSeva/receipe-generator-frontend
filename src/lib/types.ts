@@ -3,8 +3,11 @@ export interface Recipe {
   name: string;
   cuisine: string;
   dietType: string;
-  image: string;
+  image?: string;
   ingredients: string[];
+  process?: string[];
+  nutrition?: string;
+  benefits?: string;
   cookTime?: string;
   calories?: number;
 }

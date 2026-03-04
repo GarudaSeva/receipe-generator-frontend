@@ -2,10 +2,10 @@ import { useAppStore } from "@/lib/store";
 import RecipeCard from "@/components/RecipeCard";
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
-import { User, Heart, ChefHat } from "lucide-react";
+import { User, Heart, ChefHat, History } from "lucide-react";
 
 export default function DashboardPage() {
-  const { user, recommendedRecipes } = useAppStore();
+  const { user, recommendedRecipes, searchHistory } = useAppStore();
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -62,13 +62,27 @@ export default function DashboardPage() {
           </div>
         </div>
 
+        {/* Recently Generated */}
+        {searchHistory.length > 0 && (
+          <div className="mb-8">
+            <h2 className="font-display text-xl font-semibold mb-4 flex items-center gap-2">
+              <History className="h-5 w-5 text-primary" /> Recently Generated
+            </h2>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {searchHistory[0].slice(0, 3).map((recipe, i) => (
+                <RecipeCard key={recipe.id} recipe={recipe} index={i} />
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Recommended Recipes */}
         <div>
           <h2 className="font-display text-xl font-semibold mb-4 flex items-center gap-2">
             <ChefHat className="h-5 w-5 text-primary" /> Recommended For You
           </h2>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {recommendedRecipes.map((recipe, i) => (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {recommendedRecipes.slice(0, 3).map((recipe, i) => (
               <RecipeCard key={recipe.id} recipe={recipe} index={i} />
             ))}
           </div>

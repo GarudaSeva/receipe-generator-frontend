@@ -13,10 +13,12 @@ export default function LoginPage() {
   const { login } = useAppStore();
   const navigate = useNavigate();
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    login(email, password);
-    navigate("/dashboard");
+    const success = await login(email, password);
+    if (success) {
+      navigate("/dashboard");
+    }
   };
 
   return (

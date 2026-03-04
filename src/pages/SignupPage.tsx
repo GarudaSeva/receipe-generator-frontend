@@ -26,14 +26,16 @@ export default function SignupPage() {
   const [favVegetables, setFavVegetables] = useState<string[]>([]);
   const [favDishes, setFavDishes] = useState<string[]>([]);
 
-  const handleSignup = (e: React.FormEvent) => {
+  const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
-    signup(name, email, password);
-    setStep("survey");
+    const success = await signup(name, email, password);
+    if (success) {
+      setStep("survey");
+    }
   };
 
-  const handleSurvey = () => {
-    updateProfile({ dietGoals, dietType, cuisinePreferences: cuisines, allergies, favoriteIngredients: favIngredients, favoriteVegetables: favVegetables, favoriteDishes: favDishes });
+  const handleSurvey = async () => {
+    await updateProfile({ dietGoals, dietType, cuisinePreferences: cuisines, allergies, favoriteIngredients: favIngredients, favoriteVegetables: favVegetables, favoriteDishes: favDishes });
     navigate("/dashboard");
   };
 

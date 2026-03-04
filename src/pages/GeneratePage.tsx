@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useAppStore } from "@/lib/store";
-import { MOCK_RECIPES, ALLERGIES, DIET_GOALS, CUISINES } from "@/lib/mock-data";
+import { ALLERGIES, DIET_GOALS, CUISINES } from "@/lib/mock-data";
 import RecipeCard from "@/components/RecipeCard";
 import MultiSelect from "@/components/MultiSelect";
 import TagInput from "@/components/TagInput";
@@ -17,7 +17,7 @@ export default function GeneratePage() {
   const [allergies, setAllergies] = useState<string[]>([]);
   const [dietGoal, setDietGoal] = useState("");
   const [cuisine, setCuisine] = useState("");
-  const [topN, setTopN] = useState("5");
+  const [topN, setTopN] = useState("3");
   const [loading, setLoading] = useState(false);
   const { generatedRecipes, setGeneratedRecipes, addToSearchHistory } = useAppStore();
 
@@ -42,16 +42,15 @@ export default function GeneratePage() {
         }),
       });
       const data = await res.json();
-      setGeneratedRecipes(data);
-      addToSearchHistory(data);
-      toast.success("Recipes generated!");
+      if (res.ok) {
+        setGeneratedRecipes(data);
+        addToSearchHistory(data);
+        toast.success("Recipes generated!");
+      } else {
+        toast.error(data.error || "Failed to generate recipes");
+      }
     } catch {
-      // Fallback to mock data
-      const count = parseInt(topN);
-      const mock = MOCK_RECIPES.slice(0, count).map((r, i) => ({ ...r, id: `gen-${Date.now()}-${i}` }));
-      setGeneratedRecipes(mock);
-      addToSearchHistory(mock);
-      toast.success("Recipes generated (demo mode)");
+      toast.error("Network error. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -97,8 +96,9 @@ export default function GeneratePage() {
                 <Select value={topN} onValueChange={setTopN}>
                   <SelectTrigger className="mt-1"><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="5">5</SelectItem>
-                    <SelectItem value="10">10</SelectItem>
+                    <SelectItem value="1">1</SelectItem>
+                    <SelectItem value="2">2</SelectItem>
+                    <SelectItem value="3">3</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -109,7 +109,7 @@ export default function GeneratePage() {
           </form>
         </div>
 
-        {generatedRecipes.length > 0 && (
+        {generatedRecipes.length > 0 ? (
           <div>
             <h2 className="font-display text-xl font-semibold mb-4">Generated Recipes</h2>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -117,6 +117,10 @@ export default function GeneratePage() {
                 <RecipeCard key={recipe.id} recipe={recipe} index={i} />
               ))}
             </div>
+          </div>
+        ) : !loading && ingredients && (
+          <div className="text-center py-12 glass-card rounded-2xl">
+            <p className="text-muted-foreground">No recipes found for these ingredients. Try different ones!</p>
           </div>
         )}
       </motion.div>
