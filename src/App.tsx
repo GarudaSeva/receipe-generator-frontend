@@ -11,6 +11,7 @@ import DashboardPage from "@/pages/DashboardPage";
 import GeneratePage from "@/pages/GeneratePage";
 import FavoritesPage from "@/pages/FavoritesPage";
 import ProfilePage from "@/pages/ProfilePage";
+import RecipeDetailsPage from "@/pages/RecipeDetailsPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -30,6 +31,7 @@ const App = () => (
           <Route path="/generate" element={<GeneratePage />} />
           <Route path="/favorites" element={<FavoritesPage />} />
           <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/recipe/:id" element={<RecipeDetailsPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

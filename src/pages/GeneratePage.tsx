@@ -16,8 +16,8 @@ export default function GeneratePage() {
   const [ingredients, setIngredients] = useState("");
   const [allergies, setAllergies] = useState<string[]>([]);
   const [dietGoal, setDietGoal] = useState("");
-  const [cuisine, setCuisine] = useState("");
-  const [topN, setTopN] = useState("3");
+  const [cuisine, setCuisine] = useState("Indian");
+  const [topN, setTopN] = useState("1");
   const [loading, setLoading] = useState(false);
   const { generatedRecipes, setGeneratedRecipes, addToSearchHistory } = useAppStore();
 
@@ -91,14 +91,17 @@ export default function GeneratePage() {
                   </SelectContent>
                 </Select>
               </div>
-              <div>
+              <div className="space-y-2">
                 <Label>Number of Recipes</Label>
                 <Select value={topN} onValueChange={setTopN}>
-                  <SelectTrigger className="mt-1"><SelectValue /></SelectTrigger>
+                  <SelectTrigger className="mt-1">
+                    <SelectValue placeholder="3 Recipes" />
+                  </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="1">1</SelectItem>
-                    <SelectItem value="2">2</SelectItem>
-                    <SelectItem value="3">3</SelectItem>
+                    <SelectItem value="1">1 Recipe</SelectItem>
+                    <SelectItem value="2">2 Recipes</SelectItem>
+                    <SelectItem value="3">3 Recipes</SelectItem>
+                    <SelectItem value="5">5 Recipes</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

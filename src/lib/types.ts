@@ -9,6 +9,11 @@ export interface Recipe {
   nutrition?: string;
   benefits?: string;
   cookTime?: string;
+  prepTime?: string;
+  servings?: string;
+  difficulty?: string;
+  tips?: string[];
+  pairing?: string;
   calories?: number;
 }
 

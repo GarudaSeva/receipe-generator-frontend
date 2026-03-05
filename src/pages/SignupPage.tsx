@@ -4,9 +4,7 @@ import { useAppStore } from "@/lib/store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import MultiSelect from "@/components/MultiSelect";
 import TagInput from "@/components/TagInput";
-import { DIET_GOALS, DIET_TYPES, CUISINES, ALLERGIES, INGREDIENTS, VEGETABLES, DISHES } from "@/lib/mock-data";
 import { motion } from "framer-motion";
 import { ChefHat, ArrowRight } from "lucide-react";
 
@@ -35,7 +33,15 @@ export default function SignupPage() {
   };
 
   const handleSurvey = async () => {
-    await updateProfile({ dietGoals, dietType, cuisinePreferences: cuisines, allergies, favoriteIngredients: favIngredients, favoriteVegetables: favVegetables, favoriteDishes: favDishes });
+    await updateProfile({ 
+      dietGoals, 
+      dietType, 
+      cuisinePreferences: cuisines, 
+      allergies, 
+      favoriteIngredients: favIngredients, 
+      favoriteVegetables: favVegetables, 
+      favoriteDishes: favDishes 
+    });
     navigate("/dashboard");
   };
 
@@ -75,29 +81,28 @@ export default function SignupPage() {
         ) : (
           <div className="glass-card rounded-2xl p-8 max-h-[80vh] overflow-y-auto">
             <div className="text-center mb-6">
-              <h1 className="font-display text-2xl font-bold">Help us personalize your recipes</h1>
-              <p className="mt-1 text-sm text-muted-foreground">Tell us about your preferences</p>
+              <h1 className="font-display text-2xl font-bold">Personalize your experience</h1>
+              <p className="mt-1 text-sm text-muted-foreground">Enter your preferences (free-text)</p>
             </div>
             <div className="space-y-5">
-              <MultiSelect label="Diet Goals" options={DIET_GOALS} selected={dietGoals} onChange={setDietGoals} />
               <div>
                 <Label>Diet Type</Label>
-                <div className="flex flex-wrap gap-2 mt-1">
-                  {DIET_TYPES.map((t) => (
-                    <button key={t} type="button" onClick={() => setDietType(t)}
-                      className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-all ${dietType === t ? "gradient-warm text-primary-foreground border-transparent" : "border-border bg-card text-muted-foreground hover:border-primary/50"}`}
-                    >{t}</button>
-                  ))}
-                </div>
+                <Input 
+                  value={dietType} 
+                  onChange={(e) => setDietType(e.target.value)} 
+                  placeholder="e.g. Vegetarian, Non-Veg, Keto" 
+                  className="mt-1"
+                />
               </div>
-              <MultiSelect label="Cuisine Preferences" options={CUISINES} selected={cuisines} onChange={setCuisines} />
-              <TagInput label="Allergies" suggestions={ALLERGIES} tags={allergies} onChange={setAllergies} placeholder="Type allergy and press Enter..." />
-              <MultiSelect label="Favorite Ingredients" options={INGREDIENTS} selected={favIngredients} onChange={setFavIngredients} />
-              <MultiSelect label="Favorite Vegetables" options={VEGETABLES} selected={favVegetables} onChange={setFavVegetables} />
-              <MultiSelect label="Favorite Dishes" options={DISHES} selected={favDishes} onChange={setFavDishes} />
+              <TagInput label="Diet Goals" tags={dietGoals} onChange={setDietGoals} placeholder="e.g. Muscle gain, Weight loss" />
+              <TagInput label="Cuisine Preferences" tags={cuisines} onChange={setCuisines} placeholder="e.g. Indian, Chinese" />
+              <TagInput label="Allergies" tags={allergies} onChange={setAllergies} placeholder="e.g. Peanuts, Seafood" />
+              <TagInput label="Favorite Ingredients" tags={favIngredients} onChange={setFavIngredients} placeholder="e.g. Chicken, Paneer" />
+              <TagInput label="Favorite Vegetables" tags={favVegetables} onChange={setFavVegetables} placeholder="e.g. Broccoli, Spinach" />
+              <TagInput label="Favorite Dishes" tags={favDishes} onChange={setFavDishes} placeholder="e.g. Pizza, Pasta" />
             </div>
             <div className="mt-6 flex gap-3">
-              <Button variant="outline" onClick={() => navigate("/dashboard")} className="flex-1">Skip Survey</Button>
+              <Button variant="outline" onClick={() => navigate("/dashboard")} className="flex-1">Skip</Button>
               <Button onClick={handleSurvey} className="flex-1 gradient-warm text-primary-foreground border-0">
                 Complete <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
