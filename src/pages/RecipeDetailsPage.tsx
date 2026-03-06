@@ -182,7 +182,7 @@ export default function RecipeDetailsPage() {
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-muted-foreground font-medium">Calories</span>
                     <span className="text-xs font-bold flex items-center gap-1">
-                      <Flame className="h-3 w-3 text-orange-500" /> {recipe.calories || "320"} kcal
+                      <Flame className="h-3 w-3 text-orange-500" /> {recipe.calories ?? "N/A"} kcal
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
@@ -315,10 +315,6 @@ export default function RecipeDetailsPage() {
                         <p className="text-sm text-foreground/80 leading-relaxed">
                           {recipe.benefits || "Special health benefits and body parts this dish is good for."}
                         </p>
-                        <div className="flex flex-wrap gap-2">
-                           <Badge variant="outline" className="bg-white/50 dark:bg-black/50 border-primary/20 text-[10px] uppercase tracking-tighter">Heart Healthy</Badge>
-                           <Badge variant="outline" className="bg-white/50 dark:bg-black/50 border-primary/20 text-[10px] uppercase tracking-tighter">Energy Boost</Badge>
-                        </div>
                       </div>
                     </div>
                   </section>

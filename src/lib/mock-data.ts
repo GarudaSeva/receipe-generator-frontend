@@ -19,7 +19,7 @@ export const DIET_TYPES = ["Vegetarian", "Non Vegetarian", "Vegan", "High Protei
 export const CUISINES = [
   "Indian", "Chinese", "Italian", "Mexican", "Thai",
   "French", "Japanese", "Greek", "Spanish", "British",
-  "Vietnamese", "Korean", "Moroccan", "British", "Filipino"
+  "Vietnamese", "Korean", "Moroccan", "Filipino"
 ];
 export const ALLERGIES = ["Peanut", "Dairy", "Gluten", "Soy", "Seafood"];
 export const INGREDIENTS = ["Chicken", "Mutton", "Fish", "Egg", "Paneer", "Tofu", "Rice", "Tomato", "Onion", "Garlic"];

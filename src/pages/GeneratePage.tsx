@@ -12,6 +12,8 @@ import { motion } from "framer-motion";
 import { Sparkles, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
+const API_BASE_URL = "http://localhost:5000";
+
 export default function GeneratePage() {
   const [ingredients, setIngredients] = useState("");
   const [allergies, setAllergies] = useState<string[]>([]);
@@ -30,11 +32,11 @@ export default function GeneratePage() {
     setLoading(true);
 
     try {
-      const res = await fetch("http://localhost:5000/recommend", {
+      const res = await fetch(`${API_BASE_URL}/recommend`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          ingredients: ingredients.split(" ").filter(Boolean),
+          ingredients: ingredients.split(/[\s,]+/).filter(Boolean),
           allergies,
           diet_goal: dietGoal,
           cuisine,
