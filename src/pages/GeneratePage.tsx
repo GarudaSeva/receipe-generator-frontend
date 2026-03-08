@@ -18,7 +18,7 @@ export default function GeneratePage() {
   const [ingredients, setIngredients] = useState("");
   const [allergies, setAllergies] = useState<string[]>([]);
   const [dietGoal, setDietGoal] = useState("");
-  const [cuisine, setCuisine] = useState("Indian");
+  const [cuisine, setCuisine] = useState("");
   const [topN, setTopN] = useState("1");
   const [loading, setLoading] = useState(false);
   const { generatedRecipes, setGeneratedRecipes, addToSearchHistory } = useAppStore();
@@ -36,7 +36,7 @@ export default function GeneratePage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          ingredients: ingredients.split(/[\s,]+/).filter(Boolean),
+          ingredients: ingredients.split(/,/).map(s => s.trim()).filter(Boolean),
           allergies,
           diet_goal: dietGoal,
           cuisine,
@@ -71,7 +71,7 @@ export default function GeneratePage() {
             <div>
               <Label htmlFor="ingredients">Ingredients</Label>
               <Input id="ingredients" value={ingredients} onChange={(e) => setIngredients(e.target.value)}
-                placeholder="egg rice onion tomato" className="mt-1" />
+                placeholder="chicken breast, noodles, bell pepper" className="mt-1" />
             </div>
             <TagInput label="Allergies" suggestions={ALLERGIES} tags={allergies} onChange={setAllergies} placeholder="Type allergy and press Enter..." />
             <div className="grid gap-4 sm:grid-cols-3">
