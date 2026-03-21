@@ -19,7 +19,6 @@ export default function GeneratePage() {
   const [allergies, setAllergies] = useState<string[]>([]);
   const [dietGoal, setDietGoal] = useState("");
   const [cuisine, setCuisine] = useState("");
-  const [topN, setTopN] = useState("1");
   const [loading, setLoading] = useState(false);
   const { generatedRecipes, setGeneratedRecipes, addToSearchHistory } = useAppStore();
 
@@ -40,14 +39,14 @@ export default function GeneratePage() {
           allergies,
           diet_goal: dietGoal,
           cuisine,
-          top_n: parseInt(topN),
+          top_n: 1,
         }),
       });
       const data = await res.json();
       if (res.ok) {
         setGeneratedRecipes(data);
         addToSearchHistory(data);
-        toast.success("Recipes generated!");
+        toast.success("Recipe generated!");
       } else {
         toast.error(data.error || "Failed to generate recipes");
       }
@@ -74,7 +73,7 @@ export default function GeneratePage() {
                 placeholder="chicken breast, noodles, bell pepper" className="mt-1" />
             </div>
             <TagInput label="Allergies" suggestions={ALLERGIES} tags={allergies} onChange={setAllergies} placeholder="Type allergy and press Enter..." />
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <Label>Diet Goal</Label>
                 <Select value={dietGoal} onValueChange={setDietGoal}>
@@ -93,30 +92,16 @@ export default function GeneratePage() {
                   </SelectContent>
                 </Select>
               </div>
-              <div className="space-y-2">
-                <Label>Number of Recipes</Label>
-                <Select value={topN} onValueChange={setTopN}>
-                  <SelectTrigger className="mt-1">
-                    <SelectValue placeholder="3 Recipes" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="1">1 Recipe</SelectItem>
-                    <SelectItem value="2">2 Recipes</SelectItem>
-                    <SelectItem value="3">3 Recipes</SelectItem>
-                    <SelectItem value="5">5 Recipes</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
             </div>
             <Button type="submit" disabled={loading} className="w-full gradient-warm text-primary-foreground border-0" size="lg">
-              {loading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Generating...</> : <><Sparkles className="mr-2 h-4 w-4" /> Generate Recipes</>}
+              {loading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Generating...</> : <><Sparkles className="mr-2 h-4 w-4" /> Generate Recipe</>}
             </Button>
           </form>
         </div>
 
         {generatedRecipes.length > 0 ? (
           <div>
-            <h2 className="font-display text-xl font-semibold mb-4">Generated Recipes</h2>
+            <h2 className="font-display text-xl font-semibold mb-4">Generated Recipe</h2>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {generatedRecipes.map((recipe, i) => (
                 <RecipeCard key={recipe.id} recipe={recipe} index={i} />

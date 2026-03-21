@@ -82,7 +82,7 @@ export default function DashboardPage() {
             <ChefHat className="h-5 w-5 text-primary" /> Recommended For You
           </h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {recommendedRecipes.slice(0, 3).map((recipe, i) => (
+            {recommendedRecipes.slice(0, 1).map((recipe, i) => (
               <RecipeCard key={recipe.id} recipe={recipe} index={i} />
             ))}
           </div>

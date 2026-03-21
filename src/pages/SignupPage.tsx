@@ -6,13 +6,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import TagInput from "@/components/TagInput";
 import { motion } from "framer-motion";
-import { ChefHat, ArrowRight } from "lucide-react";
+import { ChefHat, ArrowRight, Loader2 } from "lucide-react";
 
 export default function SignupPage() {
   const [step, setStep] = useState<"signup" | "survey">("signup");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
   const { signup, updateProfile } = useAppStore();
   const navigate = useNavigate();
 
@@ -26,23 +27,33 @@ export default function SignupPage() {
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
-    const success = await signup(name, email, password);
-    if (success) {
-      setStep("survey");
+    setLoading(true);
+    try {
+      const success = await signup(name, email, password);
+      if (success) {
+        setStep("survey");
+      }
+    } finally {
+      setLoading(false);
     }
   };
 
   const handleSurvey = async () => {
-    await updateProfile({ 
-      dietGoals, 
-      dietType, 
-      cuisinePreferences: cuisines, 
-      allergies, 
-      favoriteIngredients: favIngredients, 
-      favoriteVegetables: favVegetables, 
-      favoriteDishes: favDishes 
-    });
-    navigate("/dashboard");
+    setLoading(true);
+    try {
+      await updateProfile({ 
+        dietGoals, 
+        dietType, 
+        cuisinePreferences: cuisines, 
+        allergies, 
+        favoriteIngredients: favIngredients, 
+        favoriteVegetables: favVegetables, 
+        favoriteDishes: favDishes 
+      });
+      navigate("/dashboard");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -70,8 +81,16 @@ export default function SignupPage() {
                 <Label htmlFor="password">Password</Label>
                 <Input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" required />
               </div>
-              <Button type="submit" className="w-full gradient-warm text-primary-foreground border-0">
-                Sign Up <ArrowRight className="ml-2 h-4 w-4" />
+               <Button type="submit" disabled={loading} className="w-full gradient-warm text-primary-foreground border-0">
+                {loading ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Signing up...
+                  </>
+                ) : (
+                  <>
+                    Sign Up <ArrowRight className="ml-2 h-4 w-4" />
+                  </>
+                )}
               </Button>
             </form>
             <p className="mt-4 text-center text-sm text-muted-foreground">
@@ -103,8 +122,16 @@ export default function SignupPage() {
             </div>
             <div className="mt-6 flex gap-3">
               <Button variant="outline" onClick={() => navigate("/dashboard")} className="flex-1">Skip</Button>
-              <Button onClick={handleSurvey} className="flex-1 gradient-warm text-primary-foreground border-0">
-                Complete <ArrowRight className="ml-2 h-4 w-4" />
+               <Button onClick={handleSurvey} disabled={loading} className="flex-1 gradient-warm text-primary-foreground border-0">
+                {loading ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Completing...
+                  </>
+                ) : (
+                  <>
+                    Complete <ArrowRight className="ml-2 h-4 w-4" />
+                  </>
+                )}
               </Button>
             </div>
           </div>

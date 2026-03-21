@@ -11,7 +11,8 @@ import {
   Star, 
   ClipboardCheck,
   X,
-  ArrowRight
+  ArrowRight,
+  Loader2
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -40,6 +41,7 @@ export default function ProfilePage() {
   const { user, recommendedRecipes, updateProfile } = useAppStore();
   const [active, setActive] = useState<SectionId>("overview");
   const [showSurvey, setShowSurvey] = useState(false);
+  const [loading, setLoading] = useState(false);
   
   // Survey states
   const [surveyData, setSurveyData] = useState({
@@ -53,8 +55,13 @@ export default function ProfilePage() {
   });
 
   const handleSurveySubmit = async () => {
-    await updateProfile(surveyData);
-    setShowSurvey(false);
+    setLoading(true);
+    try {
+      await updateProfile(surveyData);
+      setShowSurvey(false);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const renderContent = () => {
@@ -100,8 +107,16 @@ export default function ProfilePage() {
                     <TagInput label="Favorite Dishes" tags={surveyData.favoriteDishes} onChange={(tags) => setSurveyData({...surveyData, favoriteDishes: tags})} placeholder="e.g. Pizza, Pasta" />
                     <div className="pt-4 flex gap-3">
                       <Button variant="outline" onClick={() => setShowSurvey(false)} className="flex-1">Cancel</Button>
-                      <Button onClick={handleSurveySubmit} className="flex-1 gradient-warm text-primary-foreground border-0">
-                        Update Preferences <ArrowRight className="ml-2 h-4 w-4" />
+                       <Button onClick={handleSurveySubmit} disabled={loading} className="flex-1 gradient-warm text-primary-foreground border-0">
+                        {loading ? (
+                          <>
+                            <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Updating...
+                          </>
+                        ) : (
+                          <>
+                            Update Preferences <ArrowRight className="ml-2 h-4 w-4" />
+                          </>
+                        )}
                       </Button>
                     </div>
                   </div>
